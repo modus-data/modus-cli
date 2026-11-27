@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- **Added:** `audit-events list` shows your organization's audit log (owners and admins), filterable with `--from`, `--to` and `--resource`.
 - **Added:** `context custom-items batch-delete --source-id <id>` soft-deletes custom context items by source key (optionally narrowed with `--collection-id` / `--external-id`). Integration-derived items are never affected. By default only the targeted node is removed — `--kind` disambiguates an entity from its samples at the same path, and `--cascade` also removes everything beneath it. Processes up to 1000 items per call; when more remain it prints a `--cursor` to continue.
 - **Added:** `context custom-items list` takes `--source-id`, `--collection-id` and `--external-id` to restrict a listing to one source, collection or entity and everything beneath it.
 

@@ -19,4 +19,10 @@ describe('renderTable', () => {
     const table = renderTable([{ id: 1, tags: ['a', 'b'] }], ['id', 'tags'])
     expect(table).toContain('["a","b"]')
   })
+
+  it('strips control characters such as terminal escapes from cells', () => {
+    const table = renderTable([{ name: 'a\u001b]0;pwn\u0007b\u009bc' }], ['name'])
+    for (const control of ['\u001b', '\u0007', '\u009b']) expect(table).not.toContain(control)
+    expect(table).toContain('a]0;pwnbc')
+  })
 })
