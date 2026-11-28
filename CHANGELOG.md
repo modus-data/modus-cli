@@ -7,10 +7,13 @@
 
 ### Changed
 
+- **MAJOR:** `context custom-items create-relations` rejects the system-managed relation types `mentions` and `defines`.
 - **Changed:** a workflow created without `accessConfig` (`workflows create`) is now private, with no group grants and no invitees; its creator can share it later. Pass an `accessConfig` with `visibility: 'shared'` for the previous behaviour. A service account token that omits it still creates the workflow shared with the whole organization. Existing workflows are unchanged.
 - **Changed:** In table output, `scopes conversations list` shows an `ownedByCaller` column. A conversation you did not take part in shows only who took part and when, and `scopes conversations get` on it exits with not found, whatever your role.
 
 ### Removed
+
+- **Removed — breaking (pre-1.0):** `connections selections`; the endpoint is gone.
 
 - **Added:** `scopes create|update` toolsets take `<platform>.personal = { actions, rules? }` beside `byConnection` on platforms people connect personally (Gmail, Google Calendar, Google Drive and others): the actions run on the personal connection of whoever runs the scope, never on someone else's. A personal connection's UUID in `byConnection` now returns 422 (exit 3); a personal connection the scope already holds there still saves.
 
@@ -57,8 +60,7 @@
 - **Changed:** `scopes update` evaluation cases are `{id?, task, expectedOutput}`. Omit `id` on a new case and one is assigned. A repeated `id` is rejected. An empty `task` is allowed.
 - Scope `interfaces` on `scopes create` and `scopes update` accept only MCP rows (`type` must be `mcp`). Each row has an optional id and name and a config. A row without an id or name is assigned one. Responses return id, type, name, and config.
 - Workflow responses declare `trigger`, `workflowStructure`, and `agentSelection` as the published shapes. A non-schedule trigger has `schedule: null`, and a schedule leaves unused cadence fields null. Workflow interface `config` describes Slack and Teams access fields and an empty object for MCP.
-- `connections selections CONNECTION_ID` lists the selectable units on a connection
-  (`GET /connections/{id}/selections`). `connections list` may include `selectionModel`.
+- `connections list` may include `selectionModel`.
 - Scope `connectionSet` rows must be a selectable unit. `scopes create` and `scopes update` reject a new row whose path is neither the whole connection nor one selectable unit of it, with 422 `root.not_a_root`. A row already stored can stay, and removing it still succeeds.
 - Workflow interface `config` for Slack and Teams is `accessMode`, `allowedEmails`, and `availableChannelIds`. An MCP interface accepts no config keys. Invalid config returns 422; sending the stored config back unchanged still succeeds.
 - `context custom-items list --search-query` (`GET /context/custom-items`) help describes word
