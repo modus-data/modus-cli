@@ -138,16 +138,23 @@ RC=${PIPESTATUS[0]}
 set -e
 check "a closed stdout pipe is not a crash (no EPIPE trace)" test -z "$(grep -i 'EPIPE\|Unhandled' "$TMP/err")"
 set +e
-"$MODUS_BIN" chat "Count from 1 to 2000, one number per line, no other text." --model "$MODEL" >"$TMP/out" 2>"$TMP/err" &
-CHAT_PID=$!
-CHAT_AT=$SECONDS
-for _ in $(seq 1 120); do [[ -s "$TMP/out" ]] && break; sleep 0.5; done
-kill -INT "$CHAT_PID"
-SIGINT_AT=$SECONDS
-wait "$CHAT_PID"
-RC=$?
+# The cheap model sometimes answers in a line and finishes before Ctrl-C lands; that attempt
+# tests nothing, so try again (up to 3 times) until the signal reaches a live chat.
+for ATTEMPT in 1 2 3; do
+  "$MODUS_BIN" chat "Count from 1 to 2000, one number per line, no other text." --model "$MODEL" >"$TMP/out" 2>"$TMP/err" &
+  CHAT_PID=$!
+  CHAT_AT=$SECONDS
+  for _ in $(seq 1 120); do [[ -s "$TMP/out" ]] && break; sleep 0.5; done
+  kill -INT "$CHAT_PID" 2>/dev/null
+  SIGNALED=$?
+  SIGINT_AT=$SECONDS
+  wait "$CHAT_PID"
+  RC=$?
+  [[ "$SIGNALED" = 0 ]] && break
+  echo "note chat finished before Ctrl-C on attempt $ATTEMPT ($(wc -c <"$TMP/out" | tr -d ' ') bytes): $(head -c 120 "$TMP/out" | tr '\n' ' ')"
+done
 set -e
-check "Ctrl-C stops chat promptly with exit 130 (first output after $((SIGINT_AT - CHAT_AT)) s, $(wc -c <"$TMP/out" | tr -d ' ') bytes in all)" test "$RC" = 130 -a $((SECONDS - SIGINT_AT)) -le 5
+check "Ctrl-C stops chat promptly with exit 130 (attempt $ATTEMPT, first output after $((SIGINT_AT - CHAT_AT)) s, $(wc -c <"$TMP/out" | tr -d ' ') bytes in all)" test "$SIGNALED" = 0 -a "$RC" = 130 -a $((SECONDS - SIGINT_AT)) -le 5
 
 cli chat "Reply with exactly: pong" --model "$MODEL"
 check "chat streams a reply to stdout, 1 request to the agent host" \
