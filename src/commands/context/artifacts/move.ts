@@ -1,10 +1,15 @@
-import { Flags } from '@oclif/core'
+import { Args, Flags } from '@oclif/core'
 import { BaseCommand } from '../../../base-command.js'
 import { readJsonBody } from '../../../input.js'
 
 export default class ContextArtifactsMove extends BaseCommand<typeof ContextArtifactsMove> {
   static description = "Move an artifact to a folder."
-  static examples = ["<%= config.bin %> context artifacts move --file request.json"]
+  static examples = ["<%= config.bin %> context artifacts move dashboard PLACEHOLDER_ID --file request.json"]
+
+  static args = {
+    kind: Args.string({ description: "Artifact kind.", required: true, options: ['dashboard', 'report', 'presentation'] }),
+    id: Args.string({ description: "Artifact ID.", required: true }),
+  }
 
   static flags = {
     ...BaseCommand.baseFlags,
@@ -15,8 +20,8 @@ export default class ContextArtifactsMove extends BaseCommand<typeof ContextArti
   async run(): Promise<void> {
     const mgmt = await this.modusManagement()
     const input = await readJsonBody(this.flags)
-    const request = input as Parameters<typeof mgmt.context.artifacts.move>[0]
-    await mgmt.context.artifacts.move(request)
+    const request = input as Parameters<typeof mgmt.context.artifacts.move>[2]
+    await mgmt.context.artifacts.move(this.args.kind as 'dashboard' | 'report' | 'presentation', this.args.id, request)
     this.print({ success: true }, () => "Move an artifact to a folder request completed.")
   }
 }

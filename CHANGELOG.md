@@ -25,6 +25,8 @@
 
 ### Removed
 
+- **Removed — breaking (pre-1.0):** `context artifacts move` and `context artifacts delete` take `KIND ID` arguments, and `context reporting refresh-coverage` takes the connection id as an argument; the endpoints they called are gone, so every earlier CLI gets a 404 on them until it upgrades. Release the CLI after the server.
+- **Removed — breaking (pre-1.0):** `context reporting clear-item-error`; the endpoint is gone. Run `context reporting clear-item-errors` with a `dataPath` to clear one row.
 - **Removed — breaking (pre-1.0):** `workflows interfaces delete-all`; the endpoint behind it is gone. Run `workflows interfaces delete` for each interface.
 - **Removed — breaking (pre-1.0):** `connections selections`; the endpoint is gone.
 
