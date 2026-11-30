@@ -1,0 +1,51 @@
+import { Flags } from '@oclif/core'
+import { BaseCommand } from '../../../base-command.js'
+
+export default class ContextReportingGetFilterCounts extends BaseCommand<typeof ContextReportingGetFilterCounts> {
+  static description = "Get filtered Context facet counts."
+  static examples = ["<%= config.bin %> context reporting get-filter-counts"]
+
+  static flags = {
+    ...BaseCommand.baseFlags,
+    'facets': Flags.string({ description: "facets for this request.", multiple: true }),
+    'context-types': Flags.string({ description: "contextTypes for this request.", multiple: true }),
+    'verification-statuses': Flags.string({ description: "verificationStatuses for this request.", multiple: true }),
+    'update-sources': Flags.string({ description: "updateSources for this request.", multiple: true }),
+    'user-id': Flags.string({ description: "userId for this request." }),
+    'topics': Flags.string({ description: "topics for this request.", multiple: true }),
+    'topic-limit': Flags.integer({ description: "topicLimit for this request." }),
+    'topic-offset': Flags.integer({ description: "topicOffset for this request." }),
+    'topic-search': Flags.string({ description: "topicSearch for this request." }),
+    'data-assets': Flags.string({ description: "URL-encoded JSON array of `{ connection_id, path?, database?, schema? }`. Used to cross-filter facet counts by selected data assets." }),
+    'time-bucket': Flags.string({ description: "URL-encoded JSON `{ lowerHours, upperHours }`. `upperHours: null` for open-ended." }),
+    'created-within-hours': Flags.integer({ description: "Count only items created in the last N hours." }),
+    'sensitive-info-types': Flags.string({ description: "sensitiveInfoTypes for this request.", multiple: true }),
+    'sensitive-info-type-limit': Flags.integer({ description: "sensitiveInfoTypeLimit for this request." }),
+    'sensitive-info-type-offset': Flags.integer({ description: "sensitiveInfoTypeOffset for this request." }),
+    'sensitive-info-type-search': Flags.string({ description: "sensitiveInfoTypeSearch for this request." }),
+  }
+
+  async run(): Promise<void> {
+    const mgmt = await this.modusManagement()
+    const options = {
+      facets: this.flags["facets"],
+      contextTypes: this.flags["context-types"],
+      verificationStatuses: this.flags["verification-statuses"],
+      updateSources: this.flags["update-sources"],
+      userId: this.flags["user-id"],
+      topics: this.flags["topics"],
+      topicLimit: this.flags["topic-limit"],
+      topicOffset: this.flags["topic-offset"],
+      topicSearch: this.flags["topic-search"],
+      dataAssets: this.flags["data-assets"],
+      timeBucket: this.flags["time-bucket"],
+      createdWithinHours: this.flags["created-within-hours"],
+      sensitiveInfoTypes: this.flags["sensitive-info-types"],
+      sensitiveInfoTypeLimit: this.flags["sensitive-info-type-limit"],
+      sensitiveInfoTypeOffset: this.flags["sensitive-info-type-offset"],
+      sensitiveInfoTypeSearch: this.flags["sensitive-info-type-search"],
+    }
+    const result = await mgmt.context.reporting.getFilterCounts(options)
+    this.print(result, () => JSON.stringify(result, null, 2))
+  }
+}

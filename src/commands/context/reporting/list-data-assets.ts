@@ -1,0 +1,43 @@
+import { Flags } from '@oclif/core'
+import { BaseCommand } from '../../../base-command.js'
+
+export default class ContextReportingListDataAssets extends BaseCommand<typeof ContextReportingListDataAssets> {
+  static description = "List Context data assets."
+  static examples = ["<%= config.bin %> context reporting list-data-assets"]
+
+  static flags = {
+    ...BaseCommand.baseFlags,
+    'category': Flags.string({ description: "Limit results to one platform category." }),
+    'connection-id': Flags.string({ description: "Limit results to one specific connection (UUID)." }),
+    'limit': Flags.integer({ description: "limit for this request." }),
+    'offset': Flags.integer({ description: "offset for this request." }),
+    'search': Flags.string({ description: "Case-insensitive substring search over display_name or path." }),
+    'context-types': Flags.string({ description: "contextTypes for this request.", multiple: true }),
+    'verification-statuses': Flags.string({ description: "verificationStatuses for this request.", multiple: true }),
+    'update-sources': Flags.string({ description: "updateSources for this request.", multiple: true }),
+    'user-id': Flags.string({ description: "userId for this request." }),
+    'topics': Flags.string({ description: "topics for this request.", multiple: true }),
+    'time-bucket': Flags.string({ description: "URL-encoded JSON `{ lowerHours, upperHours }`. `upperHours: null` for open-ended." }),
+    'sensitive-info-types': Flags.string({ description: "sensitiveInfoTypes for this request.", multiple: true }),
+  }
+
+  async run(): Promise<void> {
+    const mgmt = await this.modusManagement()
+    const options = {
+      category: this.flags["category"],
+      connectionId: this.flags["connection-id"],
+      limit: this.flags["limit"],
+      offset: this.flags["offset"],
+      search: this.flags["search"],
+      contextTypes: this.flags["context-types"],
+      verificationStatuses: this.flags["verification-statuses"],
+      updateSources: this.flags["update-sources"],
+      userId: this.flags["user-id"],
+      topics: this.flags["topics"],
+      timeBucket: this.flags["time-bucket"],
+      sensitiveInfoTypes: this.flags["sensitive-info-types"],
+    }
+    const result = await mgmt.context.reporting.listDataAssets(options)
+    this.print(result, () => JSON.stringify(result, null, 2))
+  }
+}
