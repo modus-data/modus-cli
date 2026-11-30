@@ -26,8 +26,10 @@
 
 ### Removed
 
+- **Removed — breaking (pre-1.0):** `context artifacts set-version-pin` takes `KIND ID` arguments; the endpoint it called is gone, so every earlier CLI gets a 404 on it until it upgrades. Release the CLI after the server.
 - **Removed — breaking (pre-1.0):** `context artifacts move` and `context artifacts delete` take `KIND ID` arguments, and `context reporting refresh-coverage` takes the connection id as an argument; the endpoints they called are gone, so every earlier CLI gets a 404 on them until it upgrades. Release the CLI after the server.
-- **Removed — breaking (pre-1.0):** `context reporting clear-item-error`; the endpoint is gone. Run `context reporting clear-item-errors` with a `dataPath` to clear one row.
+- **Removed — breaking (pre-1.0):** `context reporting clear-item-error`; the endpoint is gone. `context reporting clear-item-errors` clears a context type across the organization only; run `context reporting clear-connection-errors CONNECTION_ID` with a `dataPath` to clear a connection or one row.
+- **Changed — breaking (pre-1.0):** `git connect-fork` takes the connection id as an argument, and `context custom-items batch-delete` calls the new `sources/{sourceId}/delete` route, so every earlier CLI gets a 404 on both until it upgrades. Release the CLI after the server.
 - **Removed — breaking (pre-1.0):** `workflows interfaces delete-all`; the endpoint behind it is gone. Run `workflows interfaces delete` for each interface.
 - **Removed — breaking (pre-1.0):** `connections selections`; the endpoint is gone.
 
