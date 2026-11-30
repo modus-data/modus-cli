@@ -16,6 +16,7 @@
 
 ### Removed
 
+- **Removed — breaking (pre-1.0):** `workflows interfaces delete-all`; the endpoint behind it is gone. Run `workflows interfaces delete` for each interface.
 - **Removed — breaking (pre-1.0):** `connections selections`; the endpoint is gone.
 
 ## [0.2.13] — 2026-11-21
