@@ -13,6 +13,11 @@ export default class AuditEventsCount extends BaseCommand<typeof AuditEventsCoun
     'actor-type': Flags.string({ description: "Only events by an actor of any of these types. Repeat the parameter for several values.", multiple: true }),
     'credential': Flags.string({ description: "Only events authenticated with any of these credentials. Repeat the parameter for several values.", multiple: true }),
     'client': Flags.string({ description: "Only events from any of these client kinds. Repeat the parameter for several values.", multiple: true }),
+    outcome: Flags.option({
+      description: 'Only events with this outcome. Repeat the flag for several values.',
+      options: ['success', 'failure'] as const,
+      multiple: true,
+    })(),
     'from': Flags.string({ description: "Count events at or after this time (RFC 3339).", required: true }),
     'to': Flags.string({ description: "Count events before this time (RFC 3339); exclusive. At most 92 days after `from`.", required: true }),
   }
@@ -26,6 +31,7 @@ export default class AuditEventsCount extends BaseCommand<typeof AuditEventsCoun
       actorType: this.flags["actor-type"],
       credential: this.flags["credential"],
       client: this.flags["client"],
+      outcome: this.flags["outcome"],
       from: this.flags["from"],
       to: this.flags["to"],
     }

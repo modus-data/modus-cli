@@ -14,6 +14,7 @@
 - List, approve, dismiss and undo context suggestions through `modus context suggestions`.
 
 - **Added:** `audit-events list` shows your organization's audit log (owners and admins), filterable with `--from`, `--to` and `--resource`.
+- **Added:** `audit-events list` and `audit-events count` accept `--outcome success|failure` to show only succeeded or failed requests.
 
 ### Changed
 

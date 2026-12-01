@@ -16,6 +16,11 @@ export default class AuditEventsList extends BaseCommand<typeof AuditEventsList>
     from: Flags.string({ description: 'Only events at or after this time (RFC 3339).' }),
     to: Flags.string({ description: 'Only events before this time (RFC 3339).' }),
     resource: Flags.string({ description: 'Only events on exactly this resource id, e.g. a scope id.' }),
+    outcome: Flags.option({
+      description: 'Only events with this outcome. Repeat the flag for several values.',
+      options: ['success', 'failure'] as const,
+      multiple: true,
+    })(),
     'order-by': Flags.option({
       description: 'Sort order.',
       options: ['occurredAt asc', 'occurredAt desc'] as const,
@@ -30,6 +35,7 @@ export default class AuditEventsList extends BaseCommand<typeof AuditEventsList>
       from: this.flags.from,
       to: this.flags.to,
       resource: this.flags.resource,
+      outcome: this.flags.outcome,
       orderBy: this.flags['order-by'],
       pageSize: this.flags['page-size'],
       pageToken: this.flags['page-token'],
