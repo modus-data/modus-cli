@@ -19,6 +19,8 @@
 
 ### Changed
 
+- Connection access grants `use` and `manage` separately once separate grants are enabled for your organization: `connections update-access` with `{"use": true, "manage": false}` then grants Use only (until then it is stored as both), `{"use": false, "manage": true}` is stored as both, and the update returns 400 unless a group with members keeps `manage` and you keep it too. `connections views` items carry `canManage`; an item with `accessDenied: false`, no `error` and `canManage: false` returns `settings: {}`; denied and `error` items carry no `settings`.
+
 - **Changed — breaking (pre-1.0):** the scope selection commands call `POST /scopes/{id}/apply-selection`. The server removed `POST /scopes/{id}/apply-selection-ops`, so every earlier CLI version gets a 404 on them until it upgrades. Release the CLI after the server.
 - **Changed — breaking (pre-1.0):** `context custom-items create-relations` calls `POST /context/custom-items/relations/batch`; an earlier CLI version cannot create relations once the server removes `POST /context/custom-items/relations`. Release the CLI after the server.
 - **Changed — breaking (pre-1.0):** `context files upload` and `upload-from-url` call the `/batch` bulk routes. The server removed `POST /context/files/upload-urls` and `POST /context/files/upload-from-urls`, so every earlier CLI version gets a 404 on bulk upload until it upgrades. Release the CLI after the server.
