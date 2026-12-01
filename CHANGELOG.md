@@ -4,6 +4,7 @@
 
 ### Added
 
+- Target one pending action with `--interrupt-id` in `runs resume` and `context suggestions resume`; other actions remain pending.
 - List shared conversations and recipients, and share or revoke conversation access with the `conversations` commands.
 - Browse connection workspace trees, discover and invoke integration actions, and generate text completions.
 - Read Context reports and graphs, manage organization learnings and artifact editions, and work with dashboard alerts and queries through the `context` commands.

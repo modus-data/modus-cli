@@ -17,6 +17,7 @@ export default class ContextSuggestionsResume extends BaseCommand<typeof Context
   static flags = {
     ...BaseCommand.baseFlags,
     session: Flags.string({ description: 'Session ID of the discussion.', required: true }),
+    'interrupt-id': Flags.string({ description: 'ID of the pending action to answer. Omit to answer the first matching action.' }),
     decision: Flags.string({ description: 'Answer to the pending approval.', options: ['approve', 'deny'], required: true }),
     file: Flags.string({ description: 'JSON file containing the pending approval toolName and args. Required for approval unless using --body.' }),
     body: Flags.string({ description: "Pass '-' to read the pending approval target from stdin." }),
@@ -38,6 +39,7 @@ export default class ContextSuggestionsResume extends BaseCommand<typeof Context
       sessionId: this.flags.session,
       decision,
       approvalTarget,
+      interruptId: this.flags['interrupt-id'],
     })
     await this.printRunEvents(stream, this.flags.json)
   }

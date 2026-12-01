@@ -25,9 +25,9 @@ it('requires the pending target for approval and forwards it unchanged', async (
   const approvalTarget = { toolName: 'update_context_for_suggestion', args: { uid: 'item-1', updates: { description: 'Corrected' } } }
   try {
     await writeFile(file, JSON.stringify(approvalTarget))
-    await Harness.run([...args, '--file', file], config)
+    await Harness.run([...args, '--file', file, '--interrupt-id', 'pending-1'], config)
     expect(resumeSuggestion).toHaveBeenCalledExactlyOnceWith('suggestion-1', 'run-1', {
-      decision: 'approve', sessionId: 'session-1', approvalTarget,
+      decision: 'approve', sessionId: 'session-1', approvalTarget, interruptId: 'pending-1',
     })
   } finally {
     await rm(dir, { recursive: true, force: true })
