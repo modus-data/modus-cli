@@ -27,6 +27,7 @@
 - **Changed:** `scopes supervision set`, `scopes supervision set-active`, and `scopes update` manager moves exit with an HTTP 422 error when they add a missing, deleted, or inaccessible subordinate scope. Existing subordinate entries can still be kept or removed.
 - **Changed — breaking (pre-1.0):** `context custom-items create-relations` rejects the system-managed relation types `mentions` and `defines`.
 - **Changed — breaking (pre-1.0):** `context custom-items create-relations` rejects the system-managed relation types `duplicates`, `contradicts` and `refers_to`.
+- **Changed — breaking (pre-1.0):** `context custom-items create-relations` rejects `overlaps`, which is reserved for system-managed learning links.
 
 ### Removed
 
