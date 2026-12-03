@@ -4,6 +4,8 @@
 
 ### Added
 
+- Fork a conversation at a selected message with `conversations fork`, including chats shared with you.
+
 - Target one pending action with `--interrupt-id` in `runs resume` and `context suggestions resume`; other actions remain pending.
 - List shared conversations and recipients, and share or revoke conversation access with the `conversations` commands.
 - Browse connection workspace trees, discover and invoke integration actions, and generate text completions.
