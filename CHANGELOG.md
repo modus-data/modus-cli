@@ -4,6 +4,8 @@
 
 ### Added
 
+- Edit your own comment text with `context artifact-comments update`, supplying the message ID, its current text, and replacement text.
+
 - Fork a conversation at a selected message with `conversations fork`, including chats shared with you.
 
 - Target one pending action with `--interrupt-id` in `runs resume` and `context suggestions resume`; other actions remain pending.
