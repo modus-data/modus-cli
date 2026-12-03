@@ -4,6 +4,8 @@
 
 ### Added
 
+- Resume reads that need a fresh caller credential with `reauthorize` and the interrupt ID from `authorization_required`, separately from write approvals.
+
 - Edit your own comment text with `context artifact-comments update`, supplying the message ID, its current text, and replacement text.
 
 - Fork a conversation at a selected message with `conversations fork`, including chats shared with you.
