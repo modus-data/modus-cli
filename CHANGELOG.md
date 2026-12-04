@@ -4,6 +4,8 @@
 
 ### Added
 
+- Run parameterized, read-only openCypher with `context graph query`; receive result rows, visualization nodes and relationships, and truncation metadata.
+
 - Resume reads that need a fresh caller credential with `reauthorize` and the interrupt ID from `authorization_required`, separately from write approvals.
 
 - Edit your own comment text with `context artifact-comments update`, supplying the message ID, its current text, and replacement text.
