@@ -44,6 +44,7 @@
       "context": { "description": "Read and manage organization context items, notes, saved queries, and dashboards" },
       "connections": { "description": "List integration connections" },
       "tools": { "description": "List tools available to scopes (requires a published SDK with management.tools)" },
+      "audit-events": { "description": "List the organization audit log (owners and admins)" },
       "usage": { "description": "Inspect organization usage and per-user breakdowns" },
       "conversations": { "description": "List and read Modus/scope conversation threads" },
       "runs": { "description": "Inspect and resume workflow or chat runs" },

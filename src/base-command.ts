@@ -125,6 +125,7 @@ export abstract class BaseCommand<T extends typeof Command> extends Command {
       for await (const event of events) {
         if (json) this.log(JSON.stringify(event))
         else if (event.type === 'token') process.stdout.write(event.content)
+        else if (event.type === 'browser_draft') this.log(event.text)
         if (event.type === 'error') throw new ModusError(event.message, { requestId: event.requestId })
         if (event.type === 'stream_timeout') throw new StreamTimeoutError()
       }

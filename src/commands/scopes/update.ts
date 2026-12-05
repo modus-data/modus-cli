@@ -4,7 +4,8 @@ import { BaseCommand } from '../../base-command.js'
 import { mergeJsonBody, readJsonBody } from '../../input.js'
 
 export default class ScopesUpdate extends BaseCommand<typeof ScopesUpdate> {
-  static description = 'Update a scope. Nested fields require --file/--body (see `scopes create --example`).'
+  static description =
+    'Update a scope. Moving it under a new manager requires that you can use it; nested fields require --file/--body (see `scopes create --example`).'
 
   static examples = [
     '<%= config.bin %> scopes update 42 --description "Answers billing questions."',

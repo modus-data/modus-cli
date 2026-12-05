@@ -3,7 +3,7 @@ import { BaseCommand } from '../../../base-command.js'
 
 export default class ScopesSupervisionSetActive extends BaseCommand<typeof ScopesSupervisionSetActive> {
   static description =
-    "Replace a scope's subordinate scope ids on the active (published) supervision config directly."
+    "Replace a scope's active subordinate scope ids directly. New subordinates must exist and be accessible."
 
   static examples = [
     '<%= config.bin %> scopes supervision set-active 42 --subordinate-id 17 --subordinate-id 23',

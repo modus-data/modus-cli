@@ -17,6 +17,7 @@ export default class RunsResume extends BaseCommand<typeof RunsResume> {
   static flags = {
     ...BaseCommand.baseFlags,
     session: Flags.string({ description: "The run's session id.", required: true }),
+    'interrupt-id': Flags.string({ description: 'ID of the pending action to answer. Omit to answer the first pending action.' }),
     decision: Flags.string({
       description: 'Decision that resumes the run.',
       options: ['approve', 'deny', 'connected', 'cancelled'],
@@ -29,6 +30,7 @@ export default class RunsResume extends BaseCommand<typeof RunsResume> {
     const client = await this.modusClient()
     const stream = client.workflows.runs.resume(this.args.runId, {
       sessionId: this.flags.session,
+      interruptId: this.flags['interrupt-id'],
       decision: this.flags.decision as 'approve' | 'deny' | 'connected' | 'cancelled',
     })
     await this.printRunEvents(stream, this.flags.json)

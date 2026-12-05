@@ -7,9 +7,10 @@ const MAX_CELL_WIDTH = 60
 function cellText(value: unknown): string {
   if (value === null || value === undefined) return ''
   const raw = typeof value === 'object' ? JSON.stringify(value) : String(value)
-  // Confirmed against real staging data: a field like firstMessage can contain
-  // embedded newlines, which breaks single-line row alignment — flatten first.
-  const text = raw.replace(/\s*\n\s*/g, ' ')
+  // A cell is single-line, printable text: embedded newlines (seen in real staging data, e.g. firstMessage)
+  // break row alignment, and control characters (C0/C1, e.g. terminal escapes in an org-controlled name)
+  // must never reach the terminal.
+  const text = raw.replace(/\s*\n\s*/g, ' ').replace(/\p{Cc}/gu, '')
   return text.length > MAX_CELL_WIDTH ? `${text.slice(0, MAX_CELL_WIDTH - 1)}…` : text
 }
 
