@@ -4,6 +4,7 @@
 
 ### Added
 
+- Context item actions for typed creation, partial editing and authorized subtree deletion without a scope.
 - Scope context item tools: list, fetch, create user or custom content, edit and delete with caller permissions, including immediate access to newly created items.
 
 
