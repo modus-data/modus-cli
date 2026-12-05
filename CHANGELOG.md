@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Request, accept, cancel or decline ownership transfers for custom assistants and their connected scopes together. Personal assistants remain non-transferable.
+
+
 ### Added
 
 - Run parameterized, read-only openCypher with `context graph query`; receive result rows, visualization nodes and relationships, and truncation metadata.
