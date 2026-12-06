@@ -19,6 +19,7 @@ export default class ContextReportingListDataAssets extends BaseCommand<typeof C
     'topics': Flags.string({ description: "topics for this request.", multiple: true }),
     'time-bucket': Flags.string({ description: "URL-encoded JSON `{ lowerHours, upperHours }`. `upperHours: null` for open-ended." }),
     'sensitive-info-types': Flags.string({ description: "sensitiveInfoTypes for this request.", multiple: true }),
+    'exclude-context-types': Flags.string({ description: "Leave out items of these context types.", multiple: true }),
   }
 
   async run(): Promise<void> {
@@ -36,6 +37,7 @@ export default class ContextReportingListDataAssets extends BaseCommand<typeof C
       topics: this.flags["topics"],
       timeBucket: this.flags["time-bucket"],
       sensitiveInfoTypes: this.flags["sensitive-info-types"],
+      excludeContextTypes: this.flags["exclude-context-types"],
     }
     const result = await mgmt.context.reporting.listDataAssets(options)
     this.print(result, () => JSON.stringify(result, null, 2))

@@ -23,6 +23,8 @@ export default class ContextReportingGetFilterCounts extends BaseCommand<typeof 
     'sensitive-info-type-limit': Flags.integer({ description: "sensitiveInfoTypeLimit for this request." }),
     'sensitive-info-type-offset': Flags.integer({ description: "sensitiveInfoTypeOffset for this request." }),
     'sensitive-info-type-search': Flags.string({ description: "sensitiveInfoTypeSearch for this request." }),
+    'exclude-context-types': Flags.string({ description: "Leave out items of these context types.", multiple: true }),
+    'source-kinds': Flags.string({ description: "Also match items people added (uploads) or Modus learned (learnings), in addition to the selected dataAssets.", multiple: true, options: ['uploads', 'learnings'] }),
   }
 
   async run(): Promise<void> {
@@ -44,6 +46,8 @@ export default class ContextReportingGetFilterCounts extends BaseCommand<typeof 
       sensitiveInfoTypeLimit: this.flags["sensitive-info-type-limit"],
       sensitiveInfoTypeOffset: this.flags["sensitive-info-type-offset"],
       sensitiveInfoTypeSearch: this.flags["sensitive-info-type-search"],
+      excludeContextTypes: this.flags["exclude-context-types"],
+      sourceKinds: this.flags["source-kinds"],
     }
     const result = await mgmt.context.reporting.getFilterCounts(options)
     this.print(result, () => JSON.stringify(result, null, 2))
