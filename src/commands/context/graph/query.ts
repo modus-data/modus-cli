@@ -7,6 +7,7 @@ export default class ContextGraphQuery extends BaseCommand<typeof ContextGraphQu
   static args = { cypher: Args.string({ description: 'One read-only openCypher statement.', required: true }) }
   static flags = {
     ...BaseCommand.baseFlags,
+    'scope-id': Flags.integer({ description: 'Mark the nodes belonging to this published scope in meta.scope without filtering the graph.', min: 1 }),
     parameters: Flags.string({ description: 'Query parameters as a JSON object.', default: '{}' }),
     'max-rows': Flags.integer({ description: 'Maximum result rows (default 200).', min: 1, max: 500 }),
   }
@@ -17,7 +18,7 @@ export default class ContextGraphQuery extends BaseCommand<typeof ContextGraphQu
     try { parameters = JSON.parse(this.flags.parameters) }
     catch { this.error('--parameters must be a valid JSON object.') }
     if (typeof parameters !== 'object' || parameters === null || Array.isArray(parameters)) this.error('--parameters must be a JSON object.')
-    const result = await mgmt.context.graph.query({ cypher: this.args.cypher, parameters: parameters as Record<string, unknown>, maxRows: this.flags['max-rows'] })
+    const result = await mgmt.context.graph.query({ scopeId: this.flags['scope-id'], cypher: this.args.cypher, parameters: parameters as Record<string, unknown>, maxRows: this.flags['max-rows'] })
     this.print(result, () => JSON.stringify(result, null, 2))
   }
 }
