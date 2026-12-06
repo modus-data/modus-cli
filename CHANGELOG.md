@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.3.0] — 2026-12-06
+
 ### Added
 
 - Target one pending action with `--interrupt-id` in `runs resume` and `context suggestions resume`; other actions remain pending.
