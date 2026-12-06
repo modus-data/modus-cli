@@ -28,7 +28,7 @@
 - Browse connection workspace trees, discover and invoke integration actions, and generate text completions.
 - Read Context reports and graphs, manage organization learnings and artifact editions, and work with dashboard alerts and queries through the `context` commands.
 - Discuss a Context suggestion and answer its pending approval with `context suggestions discuss` and `context suggestions resume`.
-- Read connection and Git synchronization status, manage connection access, and inspect credential-free LLM and directory synchronization metadata.
+- Read connection and Git synchronization status, manage connection access, start connection discovery with `connections start-discovery CONNECTION_ID` (the server picks the connection's platform), and inspect credential-free LLM and directory synchronization metadata.
 - Get user activity and the service accounts active in a usage window.
 - Manage a workflow's inbound email address, including rotation, disabling delivery, re-enabling delivery and revoking the previous address.
 - List, approve, dismiss and undo context suggestions through `modus context suggestions`.
