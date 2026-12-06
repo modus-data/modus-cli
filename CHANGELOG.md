@@ -4,6 +4,8 @@
 
 ### Added
 
+- Use `scopes write-approvals` and `scopes set-write-approval` to read or change your persistent per-tool approvals for a scope; workflows use their owner’s saved approvals. For other chats, resume with `--auto-approve-conversation --auto-approve-tool NAME`. Dispatcher tools accept an explicit operation.
+
 - Context item actions for typed creation, partial editing and authorized subtree deletion without a scope.
 - Scope context item tools: list, fetch, create user or custom content, edit and delete with caller permissions, including immediate access to newly created items.
 - Scope access requests let members request Use or Manage, and owners immediately grant individual access on any scope while preserving access for other people and groups.
