@@ -4,6 +4,7 @@
 
 ### Added
 
+- Integration setup requirements, credential testing and connection creation, hosted authorization and additional authentication, including Pipedream apps and MCP servers.
 - Use `scopes write-approvals` and `scopes set-write-approval` to read or change your persistent per-tool approvals for a scope; workflows use their owner’s saved approvals. For other chats, resume with `--auto-approve-conversation --auto-approve-tool NAME`. Dispatcher tools accept an explicit operation.
 
 - Context item actions for typed creation, partial editing and authorized subtree deletion without a scope.
