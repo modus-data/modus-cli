@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Removed
+
+- **MAJOR:** `connections list` returns `rootModel` instead of `selectionModel`, and the connection setup output names `supportsScopedAccess` and `preferencesRequired` instead of `supportsDataSelection` and `selectionRequired`.
+
 ### Added
 
 - Graph commands accept `--scope-id` to identify a published scope's nodes while preserving the surrounding graph. `context graph get-scope-membership` checks already loaded nodes without fetching the graph again.
