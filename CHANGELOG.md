@@ -6,29 +6,27 @@
 
 - Context item actions for typed creation, partial editing and authorized subtree deletion without a scope.
 - Scope context item tools: list, fetch, create user or custom content, edit and delete with caller permissions, including immediate access to newly created items.
-
-
 - Scope access requests let members request Use or Manage, and owners immediately grant individual access on any scope while preserving access for other people and groups.
-
 - Request, accept, cancel or decline ownership transfers for custom assistants and their connected scopes together. Personal assistants remain non-transferable.
-
 
 ### Added
 
 - Run parameterized, read-only openCypher with `context graph query`; receive result rows, visualization nodes and relationships, and truncation metadata.
-
 - Resume reads that need a fresh caller credential with `reauthorize` and the interrupt ID from `authorization_required`, separately from write approvals.
-
 - Edit your own comment text with `context artifact-comments update`, supplying the message ID, its current text, and replacement text.
-
 - Fork a conversation at a selected message with `conversations fork`, including chats shared with you.
+- Read connection and Git synchronization status, manage connection access, start connection discovery with `connections start-discovery CONNECTION_ID` (the server picks the connection's platform), and inspect credential-free LLM and directory synchronization metadata.
+
+## [0.3.0] — 2026-12-06
+
+### Added
 
 - Target one pending action with `--interrupt-id` in `runs resume` and `context suggestions resume`; other actions remain pending.
 - List shared conversations and recipients, and share or revoke conversation access with the `conversations` commands.
 - Browse connection workspace trees, discover and invoke integration actions, and generate text completions.
 - Read Context reports and graphs, manage organization learnings and artifact editions, and work with dashboard alerts and queries through the `context` commands.
 - Discuss a Context suggestion and answer its pending approval with `context suggestions discuss` and `context suggestions resume`.
-- Read connection and Git synchronization status, manage connection access, start connection discovery with `connections start-discovery CONNECTION_ID` (the server picks the connection's platform), and inspect credential-free LLM and directory synchronization metadata.
+- Read connection and Git synchronization status, manage connection access, and inspect credential-free LLM and directory synchronization metadata.
 - Get user activity and the service accounts active in a usage window.
 - Manage a workflow's inbound email address, including rotation, disabling delivery, re-enabling delivery and revoking the previous address.
 - List, approve, dismiss and undo context suggestions through `modus context suggestions`.
