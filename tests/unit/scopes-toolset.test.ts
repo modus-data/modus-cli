@@ -23,7 +23,7 @@ const toolset = {
   memory: { enabled: true },
   Coding: [{ connectionUid: CONNECTION, repoOwner: 'example', repoName: 'app', branch: 'main' }],
   custom_mcps: ['example'],
-  pipedream: ['example'],
+
 }
 
 describe('scope toolsets', () => {

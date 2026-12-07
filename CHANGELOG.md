@@ -4,6 +4,10 @@
 
 ### Removed
 
+- **Breaking:** Pipedream app discovery, account listing, authorization, action categorization and disconnection methods. Use native connections or external MCP servers. Saved Pipedream tool selections are retired. (CU-z93r0bdtf5)
+
+### Removed
+
 - **MAJOR:** `connections list` returns `rootModel` instead of `selectionModel`, and the connection setup output names `supportsScopedAccess` and `preferencesRequired` instead of `supportsDataSelection` and `selectionRequired`.
 
 ### Added
