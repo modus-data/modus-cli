@@ -4,10 +4,8 @@
 
 ### Removed
 
+- **MAJOR:** Git sync is removed, and with it the `git status`, `git sync-state`, `git fork-state`, `git connect-fork` and `git disconnect` commands.
 - **Breaking:** Pipedream app discovery, account listing, authorization, action categorization and disconnection methods. Use native connections or external MCP servers. Saved Pipedream tool selections are retired. (CU-z93r0bdtf5)
-
-### Removed
-
 - **MAJOR:** `connections list` returns `rootModel` instead of `selectionModel`, and the connection setup output names `supportsScopedAccess` and `preferencesRequired` instead of `supportsDataSelection` and `selectionRequired`.
 
 ### Added
@@ -29,7 +27,7 @@
 - Resume reads that need a fresh caller credential with `reauthorize` and the interrupt ID from `authorization_required`, separately from write approvals.
 - Edit your own comment text with `context artifact-comments update`, supplying the message ID, its current text, and replacement text.
 - Fork a conversation at a selected message with `conversations fork`, including chats shared with you.
-- Read connection and Git synchronization status, manage connection access, start connection discovery with `connections start-discovery CONNECTION_ID` (the server picks the connection's platform), and inspect credential-free LLM and directory synchronization metadata.
+- Read connection status, manage connection access, start connection discovery with `connections start-discovery CONNECTION_ID` (the server picks the connection's platform), and inspect credential-free LLM and directory synchronization metadata.
 
 ## [0.3.0] — 2026-12-06
 
