@@ -16,7 +16,7 @@ export default class ContextReportingGetFilterCounts extends BaseCommand<typeof 
     'topic-limit': Flags.integer({ description: "topicLimit for this request." }),
     'topic-offset': Flags.integer({ description: "topicOffset for this request." }),
     'topic-search': Flags.string({ description: "topicSearch for this request." }),
-    'data-assets': Flags.string({ description: "URL-encoded JSON array of `{ connection_id, path?, database?, schema? }`. Used to cross-filter facet counts by selected data assets." }),
+    'data-assets': Flags.string({ description: "URL-encoded JSON array of `{ connection_id, path?, database?, schema?, contextTypes? }`. Used to cross-filter facet counts by selected data assets. `contextTypes`: Only this connection's items of these context types (1-200). Allowed on a whole-connection entry (no path) when no entry in the same list has a path." }),
     'time-bucket': Flags.string({ description: "URL-encoded JSON `{ lowerHours, upperHours }`. `upperHours: null` for open-ended." }),
     'created-within-hours': Flags.integer({ description: "Count only items created in the last N hours." }),
     'sensitive-info-types': Flags.string({ description: "sensitiveInfoTypes for this request.", multiple: true }),
@@ -25,6 +25,7 @@ export default class ContextReportingGetFilterCounts extends BaseCommand<typeof 
     'sensitive-info-type-search': Flags.string({ description: "sensitiveInfoTypeSearch for this request." }),
     'exclude-context-types': Flags.string({ description: "Leave out items of these context types.", multiple: true }),
     'source-kinds': Flags.string({ description: "Also match items people added (uploads) or Modus learned (learnings), in addition to the selected dataAssets.", multiple: true, options: ['uploads', 'learnings'] }),
+    'source-kind-context-types': Flags.string({ description: "JSON `{ uploads?: string[]; learnings?: string[] }`. Narrows a source kind named in sourceKinds to these context types (1-200 per kind), without narrowing the selected dataAssets." }),
   }
 
   async run(): Promise<void> {
@@ -48,6 +49,7 @@ export default class ContextReportingGetFilterCounts extends BaseCommand<typeof 
       sensitiveInfoTypeSearch: this.flags["sensitive-info-type-search"],
       excludeContextTypes: this.flags["exclude-context-types"],
       sourceKinds: this.flags["source-kinds"],
+      sourceKindContextTypes: this.flags["source-kind-context-types"],
     }
     const result = await mgmt.context.reporting.getFilterCounts(options)
     this.print(result, () => JSON.stringify(result, null, 2))

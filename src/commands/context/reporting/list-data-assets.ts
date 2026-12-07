@@ -7,6 +7,7 @@ export default class ContextReportingListDataAssets extends BaseCommand<typeof C
 
   static flags = {
     ...BaseCommand.baseFlags,
+    'include': Flags.string({ description: "`contextTypeCounts` adds `context_type_counts` to each connection: its item count per context type, under the same filters as its `filtered_count`.", multiple: true, options: ['contextTypeCounts'] }),
     'category': Flags.string({ description: "Limit results to one platform category." }),
     'connection-id': Flags.string({ description: "Limit results to one specific connection (UUID)." }),
     'limit': Flags.integer({ description: "limit for this request." }),
@@ -25,6 +26,7 @@ export default class ContextReportingListDataAssets extends BaseCommand<typeof C
   async run(): Promise<void> {
     const mgmt = await this.modusManagement()
     const options = {
+      include: this.flags["include"],
       category: this.flags["category"],
       connectionId: this.flags["connection-id"],
       limit: this.flags["limit"],
