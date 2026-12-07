@@ -16,6 +16,7 @@ export default class ContextSuggestionsList extends BaseCommand<typeof ContextSu
     const result = await management.context.suggestions.list({
       pageSize: this.flags['page-size'],
       pageToken: this.flags['page-token'],
+      includeExtendedOptions: true,
     })
     this.print(pageEnvelope(result), () => renderPage(result, ['id', 'status', 'title']))
   }
