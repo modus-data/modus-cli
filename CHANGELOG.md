@@ -4,6 +4,7 @@
 
 ### Removed
 
+- **MAJOR:** `organization models get` and `organization models update` are now `llm models get` and `llm models update`. (CU-z93r0bdqqq)
 - **MAJOR:** Git sync is removed, and with it the `git status`, `git sync-state`, `git fork-state`, `git connect-fork` and `git disconnect` commands.
 - **Breaking:** Pipedream app discovery, account listing, authorization, action categorization and disconnection methods. Use native connections or external MCP servers. Saved Pipedream tool selections are retired. (CU-z93r0bdtf5)
 - **MAJOR:** `connections list` returns `rootModel` instead of `selectionModel`, and the connection setup output names `supportsScopedAccess` and `preferencesRequired` instead of `supportsDataSelection` and `selectionRequired`.
