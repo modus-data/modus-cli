@@ -10,6 +10,7 @@
 
 ### Added
 
+- Workflow webhook configuration, one-time secret generation and rotation, and revocation.
 - `context reporting get-filter-counts` takes `--source-kind-context-types`, and its `--data-assets` entries can carry `contextTypes`; `context reporting list-data-assets` takes `--include contextTypeCounts`.
 - Graph commands accept `--scope-id` to identify a published scope's nodes while preserving the surrounding graph. `context graph get-scope-membership` checks already loaded nodes without fetching the graph again.
 - `context reporting get-filter-counts` takes `--source-kinds` and `--exclude-context-types`; `context reporting list-data-assets` takes `--exclude-context-types`.
