@@ -4,6 +4,7 @@
 
 ### Added
 
+- `context reporting list-data-assets` takes `--parent-path`: with `--connection-id`, it lists the assets one level below that path instead of the connection's top-level assets.
 - Request temporary scope access with `scopes access request --duration-minutes`, from one minute to one year. Omit it for permanent access; the duration starts on approval.
 
 ### Removed
