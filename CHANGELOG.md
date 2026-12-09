@@ -4,6 +4,7 @@
 
 ### Removed
 
+- **MAJOR:** `llm routing` returns `accountOrder` and `fallBackToModus` instead of `mappings` and `defaultChain`, and `llm replace-routing` is now `llm update-routing`, which saves either or both fields and keeps the one you omit. (CU-z93r0bdqqq)
 - **MAJOR:** `organization models get` and `organization models update` are now `llm models get` and `llm models update`. (CU-z93r0bdqqq)
 - **MAJOR:** Git sync is removed, and with it the `git status`, `git sync-state`, `git fork-state`, `git connect-fork` and `git disconnect` commands.
 - **Breaking:** Pipedream app discovery, account listing, authorization, action categorization and disconnection methods. Use native connections or external MCP servers. Saved Pipedream tool selections are retired. (CU-z93r0bdtf5)
