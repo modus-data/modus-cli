@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Request temporary scope access with `scopes access request --duration-minutes`, from one minute to one year. Omit it for permanent access; the duration starts on approval.
+
 ### Removed
 
 - **MAJOR:** `llm routing` returns `accountOrder` and `fallBackToModus` instead of `mappings` and `defaultChain`, and `llm replace-routing` is now `llm update-routing`, which saves either or both fields and keeps the one you omit. (CU-z93r0bdqqq)
