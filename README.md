@@ -200,7 +200,7 @@ Adding a personal connection's UUID to `byConnection`, or new actions on one alr
 The API validates toolsets; the CLI does not translate or bind them. Flat `{ actions }`,
 integration action arrays, `scope` encodings, action suffixes and unknown keys
 (including the retired `sql_runner`, `looker_bi`, `langfuse_observability` and `*_analytics`)
-return 422, even when resending a stored value. General tools, MCP, Pipedream and Coding formats are unchanged.
+return 422, even when resending a stored value. General tools, MCP and Coding formats are unchanged.
 
 ### Example bodies
 

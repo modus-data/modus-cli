@@ -7,6 +7,7 @@ export default class ContextGraphGetNodeRelations extends BaseCommand<typeof Con
 
   static flags = {
     ...BaseCommand.baseFlags,
+    'scope-id': Flags.integer({ description: 'Mark the nodes belonging to this published scope in meta.scope without filtering the graph.', min: 1 }),
     'uid': Flags.string({ description: "uid for this request.", required: true }),
     'include-entities': Flags.boolean({ description: "includeEntities for this request.", allowNo: true }),
   }
@@ -14,6 +15,7 @@ export default class ContextGraphGetNodeRelations extends BaseCommand<typeof Con
   async run(): Promise<void> {
     const mgmt = await this.modusManagement()
     const options = {
+      scopeId: this.flags['scope-id'],
       uid: this.flags["uid"],
       includeEntities: this.flags["include-entities"],
     }

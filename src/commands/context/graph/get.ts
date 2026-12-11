@@ -7,6 +7,7 @@ export default class ContextGraphGet extends BaseCommand<typeof ContextGraphGet>
 
   static flags = {
     ...BaseCommand.baseFlags,
+    'scope-id': Flags.integer({ description: 'Mark the nodes belonging to this published scope in meta.scope without filtering the graph.', min: 1 }),
     'platforms': Flags.string({ description: "platforms for this request.", multiple: true }),
     'object-types': Flags.string({ description: "objectTypes for this request.", multiple: true }),
     'relationship-types': Flags.string({ description: "relationshipTypes for this request.", multiple: true }),
@@ -19,6 +20,7 @@ export default class ContextGraphGet extends BaseCommand<typeof ContextGraphGet>
   async run(): Promise<void> {
     const mgmt = await this.modusManagement()
     const options = {
+      scopeId: this.flags['scope-id'],
       platforms: this.flags["platforms"],
       objectTypes: this.flags["object-types"],
       relationshipTypes: this.flags["relationship-types"],

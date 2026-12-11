@@ -2,6 +2,7 @@
   "title": "Revenue overview",
   "description": "Monthly revenue by region",
   "definition": {
+    "cacheTtlSeconds": 86400,
     "tiles": [
       {
         "id": "revenue-table",

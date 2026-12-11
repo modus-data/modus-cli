@@ -3,8 +3,11 @@ import { BaseCommand } from '../../../base-command.js'
 import { readJsonBody } from '../../../input.js'
 
 export default class ContextArtifactCommentsUpdate extends BaseCommand<typeof ContextArtifactCommentsUpdate> {
-  static description = "Update an artifact comment thread."
-  static examples = ["<%= config.bin %> context artifact-comments update dashboard PLACEHOLDER_ID PLACEHOLDER_THREAD_ID --file request.json"]
+  static description = 'Assign or resolve a comment thread, or edit your own message. For a message edit, send message.id, message.expectedBody (the exact current text), and message.body. Edits preserve the pin, clear mention tags, and return 409 if the text changed.'
+  static examples = [
+    '<%= config.bin %> context artifact-comments update dashboard PLACEHOLDER_ID PLACEHOLDER_THREAD_ID --file request.json',
+    `echo '{"message":{"id":"PLACEHOLDER_MESSAGE_ID","expectedBody":"Review Q3","body":"Review Q4"}}' | <%= config.bin %> context artifact-comments update dashboard PLACEHOLDER_ID PLACEHOLDER_THREAD_ID --body -`,
+  ]
 
   static args = {
     kind: Args.string({ description: "kind for this request.", required: true }),

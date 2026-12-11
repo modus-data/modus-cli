@@ -4,6 +4,43 @@
 
 ### Added
 
+- `context reporting list-data-assets` takes `--parent-path`: with `--connection-id`, it lists the assets one level below that path instead of the connection's top-level assets.
+- Request temporary scope access with `scopes access request --duration-minutes`, from one minute to one year. Omit it for permanent access; the duration starts on approval.
+
+### Removed
+
+- **MAJOR:** `llm routing` returns `accountOrder` and `fallBackToModus` instead of `mappings` and `defaultChain`, and `llm replace-routing` is now `llm update-routing`, which saves either or both fields and keeps the one you omit. (CU-z93r0bdqqq)
+- **MAJOR:** `organization models get` and `organization models update` are now `llm models get` and `llm models update`. (CU-z93r0bdqqq)
+- **MAJOR:** Git sync is removed, and with it the `git status`, `git sync-state`, `git fork-state`, `git connect-fork` and `git disconnect` commands.
+- **Breaking:** Pipedream app discovery, account listing, authorization, action categorization and disconnection methods. Use native connections or external MCP servers. Saved Pipedream tool selections are retired. (CU-z93r0bdtf5)
+- **MAJOR:** `connections list` returns `rootModel` instead of `selectionModel`, and the connection setup output names `supportsScopedAccess` and `preferencesRequired` instead of `supportsDataSelection` and `selectionRequired`.
+
+### Added
+
+- Workflow webhook configuration, one-time secret generation and rotation, and revocation.
+- `context reporting get-filter-counts` takes `--source-kind-context-types`, and its `--data-assets` entries can carry `contextTypes`; `context reporting list-data-assets` takes `--include contextTypeCounts`.
+- Graph commands accept `--scope-id` to identify a published scope's nodes while preserving the surrounding graph. `context graph get-scope-membership` checks already loaded nodes without fetching the graph again.
+- `context reporting get-filter-counts` takes `--source-kinds` and `--exclude-context-types`; `context reporting list-data-assets` takes `--exclude-context-types`.
+- Integration setup requirements, credential testing and connection creation, hosted authorization and additional authentication, including Pipedream apps and MCP servers.
+- Use `scopes write-approvals` and `scopes set-write-approval` to read or change your persistent per-tool approvals for a scope; workflows use their owner’s saved approvals. For other chats, resume with `--auto-approve-conversation --auto-approve-tool NAME`. Dispatcher tools accept an explicit operation.
+
+- Context item actions for typed creation, partial editing and authorized subtree deletion without a scope.
+- Scope context item tools: list, fetch, create user or custom content, edit and delete with caller permissions, including immediate access to newly created items.
+- Scope access requests let members request Use or Manage, and owners immediately grant individual access on any scope while preserving access for other people and groups.
+- Request, accept, cancel or decline ownership transfers for custom assistants and their connected scopes together. Personal assistants remain non-transferable.
+
+### Added
+
+- Run parameterized, read-only openCypher with `context graph query`; receive result rows, visualization nodes and relationships, and truncation metadata.
+- Resume reads that need a fresh caller credential with `reauthorize` and the interrupt ID from `authorization_required`, separately from write approvals.
+- Edit your own comment text with `context artifact-comments update`, supplying the message ID, its current text, and replacement text.
+- Fork a conversation at a selected message with `conversations fork`, including chats shared with you.
+- Read connection status, manage connection access, start connection discovery with `connections start-discovery CONNECTION_ID` (the server picks the connection's platform), and inspect credential-free LLM and directory synchronization metadata.
+
+## [0.3.0] — 2026-12-06
+
+### Added
+
 - Target one pending action with `--interrupt-id` in `runs resume` and `context suggestions resume`; other actions remain pending.
 - List shared conversations and recipients, and share or revoke conversation access with the `conversations` commands.
 - Browse connection workspace trees, discover and invoke integration actions, and generate text completions.
