@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.4.0] — 2026-12-12
+
 ### Added
 
 - `context reporting list-data-assets` takes `--parent-path`: with `--connection-id`, it lists the assets one level below that path instead of the connection's top-level assets.
