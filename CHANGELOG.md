@@ -4,6 +4,7 @@
 
 ### Added
 
+- Manage tenant guidance with `organization tenants list`, `options`, `save` and `save-column`.
 - `security tool-access get` and `security tool-access replace` manage separate workspace and personal tool exclusions and report usage in published scopes.
 
 ## [0.4.0] — 2026-12-12
