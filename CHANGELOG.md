@@ -4,6 +4,7 @@
 
 ### Added
 
+- Use `connections workflow-events PLATFORM` to discover Workflow triggers and `connections tree children CONNECTION_ID --object-type repository --allowed-only` to list filter values.
 - Create, list, query, edit, and export managed tables with the `tables` commands.
 - Manage tenant guidance with `organization tenants list`, `options`, `save` and `save-column`.
 - `security tool-access get` and `security tool-access replace` manage separate workspace and personal tool exclusions and report usage in published scopes.
