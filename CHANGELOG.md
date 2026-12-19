@@ -4,6 +4,7 @@
 
 ### Added
 
+- Filter Content data assets and counts with `--sensitivity-levels`. Repeat the flag to include multiple levels.
 - Use `security finding-counts` to count sensitive and flagged items without loading the full security summary.
 - Use `connections workflow-events PLATFORM` to discover Workflow triggers and `connections tree children CONNECTION_ID --object-type repository --allowed-only` to list filter values.
 - Create, list, query, edit, and export managed tables with the `tables` commands.
