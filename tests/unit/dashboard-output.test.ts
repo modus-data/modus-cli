@@ -57,8 +57,9 @@ function dashboard(overrides: Partial<Dashboard> = {}): Dashboard {
 }
 
 describe('formatLayout', () => {
-  it('joins the grid position, and is blank without one', () => {
+  it('distinguishes sticky filters from grid positions and leaves missing layouts blank', () => {
     expect(formatLayout({ x: 0, y: 2, w: 6, h: 4 })).toBe('0,2,6,4')
+    expect(formatLayout({ x: 0, y: 2, w: 6, h: 4, sticky: true })).toBe('sticky (0,2,6,4)')
     expect(formatLayout(null)).toBe('')
   })
 })

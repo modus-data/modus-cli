@@ -5,11 +5,11 @@ import { mergeJsonBody, readJsonBody } from '../../../../input.js'
 
 export default class ContextDashboardsLayoutUpdate extends BaseCommand<typeof ContextDashboardsLayoutUpdate> {
   static description =
-    'Move or resize several tiles and filters on a dashboard draft in one change. The body ({ expectedRevision, elements: [{ elementId, layout }] }) comes from --file or --body -.'
+    'Move or resize tiles and filters on a dashboard draft. Set layout.sticky to true to pin a filter on every tab. The body ({ expectedRevision, elements: [{ elementId, layout }] }) comes from --file or --body -.'
 
   static examples = [
     '<%= config.bin %> context dashboards layout update PLACEHOLDER_DASHBOARD_ID --file layout.json',
-    'echo \'{"elements":[{"elementId":"PLACEHOLDER_ELEMENT_ID","layout":{"x":0,"y":0,"w":12,"h":2}}]}\' | <%= config.bin %> context dashboards layout update PLACEHOLDER_DASHBOARD_ID --body - --expected-revision 3',
+    'echo \'{"elements":[{"elementId":"PLACEHOLDER_FILTER_ID","layout":{"x":0,"y":0,"w":4,"h":2,"sticky":true}}]}\' | <%= config.bin %> context dashboards layout update PLACEHOLDER_DASHBOARD_ID --body - --expected-revision 3',
   ]
 
   static args = {

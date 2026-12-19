@@ -4,6 +4,16 @@
 
 ### Added
 
+- Use `security finding-counts` to count sensitive and flagged items without loading the full security summary.
+- Use `connections workflow-events PLATFORM` to discover Workflow triggers and `connections tree children CONNECTION_ID --object-type repository --allowed-only` to list filter values.
+- Create, list, query, edit, and export managed tables with the `tables` commands.
+- Manage tenant guidance with `organization tenants list`, `options`, `save` and `save-column`.
+- `security tool-access get` and `security tool-access replace` manage separate workspace and personal tool exclusions and report usage in published scopes.
+
+## [0.4.0] — 2026-12-12
+
+### Added
+
 - `context reporting list-data-assets` takes `--parent-path`: with `--connection-id`, it lists the assets one level below that path instead of the connection's top-level assets.
 - Request temporary scope access with `scopes access request --duration-minutes`, from one minute to one year. Omit it for permanent access; the duration starts on approval.
 

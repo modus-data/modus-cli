@@ -7,10 +7,10 @@ import type {
 } from '@getmodus/sdk/management'
 import { renderTable } from './output.js'
 
-/** `x,y,w,h`, or blank when the element has no grid position. */
 export function formatLayout(layout: Record<string, unknown> | null | undefined): string {
   if (!layout) return ''
-  return ['x', 'y', 'w', 'h'].map((key) => String(layout[key] ?? '')).join(',')
+  const position = ['x', 'y', 'w', 'h'].map((key) => String(layout[key] ?? '')).join(',')
+  return layout.sticky === true ? `sticky (${position})` : position
 }
 
 interface ElementRow {

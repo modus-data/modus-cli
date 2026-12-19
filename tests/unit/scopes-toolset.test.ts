@@ -15,7 +15,7 @@ const OTHER_CONNECTION = '22222222-2222-4222-8222-222222222222'
 const toolset = {
   slack: {
     byConnection: {
-      [CONNECTION]: { actions: ['SendMessage'], rules: { allowedChannelIds: ['C123'], allowedChannelNames: { C123: 'support' } } },
+      [CONNECTION]: { actions: ['send-message'], rules: { allowedChannelIds: ['C123'], allowedChannelNames: { C123: 'support' } } },
       [OTHER_CONNECTION]: { actions: ['GetMessages'] },
     },
   },
