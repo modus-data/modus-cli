@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.4.1] — 2026-12-20
+
 ### Added
 
 - Use `security finding-counts` to count sensitive and flagged items without loading the full security summary.
