@@ -30,6 +30,11 @@
       "count": 1
     }
   },
+  "tests/contract/operation-coverage.test.ts": {
+    "testing/repo-spec-reads": {
+      "count": 3
+    }
+  },
   "tests/unit/input.test.ts": {
     "modus/platform-name/postgresql": {
       "count": 4
