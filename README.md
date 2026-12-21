@@ -157,6 +157,12 @@ modus context dashboards publish <dashboardId> --expected-revision 1
 modus context dashboards elements list <dashboardId> --pretty
 modus context dashboards layout update <dashboardId> --file layout.json
 
+# Managed tables (SQL names, not display names, in --sql)
+modus tables list --scope-id 21 --pretty
+modus tables read <tableId> --scope-id 21 --sql 'SELECT * FROM renewals LIMIT 10'
+modus tables execute <tableId> --scope-id 21 --expected-revision 1 --operation-id renewals-load --sql "INSERT INTO renewals VALUES ('acme', '2027-01-15')"
+modus tables export <tableId> --scope-id 21   # prints a handle for tables download
+
 # Active runs
 modus runs list-active --pretty
 modus runs cancel <runId>
