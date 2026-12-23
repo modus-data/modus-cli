@@ -4,6 +4,7 @@
 
 ### Added
 
+- `context suggestions approve --accept-changed-sources` applies a suggestion whose `sourceState` is `changed`, meaning text it quotes, or a value it would replace, is no longer in its items. It never overwrites a value that was rewritten; that request still fails.
 - Filter Content data assets and counts with `--sensitivity-levels`. Repeat the flag to include multiple levels.
 
 ## [0.4.1] — 2026-12-20
