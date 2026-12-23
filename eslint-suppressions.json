@@ -45,11 +45,6 @@
       "count": 2
     }
   },
-  "tests/unit/prompt.test.ts": {
-    "testing/no-fixed-wait": {
-      "count": 1
-    }
-  },
   "tests/unit/scopes-selection-ops-apply.test.ts": {
     "modus/platform-name/slack": {
       "count": 2
