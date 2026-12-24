@@ -4,6 +4,8 @@
 
 ### Added
 
+- Patch custom items in bulk, move paths, delete directed relations and prune collections. Preview UID deletion, source deletion or pruning with `--validate-only`. Batch changes return `contextItems` entries with a UID for each affected item.
+- Filter custom items by context type.
 - `context suggestions approve --accept-changed-sources` applies a suggestion whose `sourceState` is `changed`, meaning text it quotes, or a value it would replace, is no longer in its items. It never overwrites a value that was rewritten; that request still fails.
 - Filter Content data assets and counts with `--sensitivity-levels`. Repeat the flag to include multiple levels.
 

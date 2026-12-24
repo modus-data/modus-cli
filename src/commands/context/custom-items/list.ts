@@ -19,6 +19,7 @@ export default class ContextCustomItemsList extends BaseCommand<typeof ContextCu
     'search-query': Flags.string({
       description: 'Word search: returns rows that contain every word of the query, case-insensitive.',
     }),
+    'context-type': Flags.string({ description: 'Custom context type, such as custom_field_metadata (repeatable).', multiple: true }),
     topic: Flags.string({ description: 'Filter by topic tag (repeatable).', multiple: true }),
     'source-id': Flags.string({
       description: 'Restrict to one customer-defined source and everything beneath it.',
@@ -39,6 +40,7 @@ export default class ContextCustomItemsList extends BaseCommand<typeof ContextCu
     const page = await client.context.customItems.list({
       searchQuery: this.flags['search-query'],
       topics: this.flags.topic,
+      contextTypes: this.flags['context-type'],
       sourceId: this.flags['source-id'],
       collectionId: this.flags['collection-id'],
       externalId: this.flags['external-id'],
