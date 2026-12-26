@@ -4,6 +4,15 @@
 
 ### Added
 
+- Patch custom items in bulk, move paths, delete directed relations and prune collections. Preview UID deletion, source deletion or pruning with `--validate-only`. Batch changes return `contextItems` entries with a UID for each affected item.
+- Filter custom items by context type.
+- `context suggestions approve --accept-changed-sources` applies a suggestion whose `sourceState` is `changed`, meaning text it quotes, or a value it would replace, is no longer in its items. It never overwrites a value that was rewritten; that request still fails.
+- Filter Content data assets and counts with `--sensitivity-levels`. Repeat the flag to include multiple levels.
+
+## [0.4.1] — 2026-12-20
+
+### Added
+
 - Use `security finding-counts` to count sensitive and flagged items without loading the full security summary.
 - Use `connections workflow-events PLATFORM` to discover Workflow triggers and `connections tree children CONNECTION_ID --object-type repository --allowed-only` to list filter values.
 - Create, list, query, edit, and export managed tables with the `tables` commands.

@@ -20,6 +20,11 @@ export default class ContextReportingListDataAssets extends BaseCommand<typeof C
     'user-id': Flags.string({ description: "userId for this request." }),
     'topics': Flags.string({ description: "topics for this request.", multiple: true }),
     'time-bucket': Flags.string({ description: "URL-encoded JSON `{ lowerHours, upperHours }`. `upperHours: null` for open-ended." }),
+    'sensitivity-levels': Flags.string({
+      description: 'Match any selected level. Non-sensitive items must have a complete inspection.',
+      options: ['sensitive', 'flagged', 'non_sensitive'],
+      multiple: true,
+    }),
     'sensitive-info-types': Flags.string({ description: "sensitiveInfoTypes for this request.", multiple: true }),
     'exclude-context-types': Flags.string({ description: "Leave out items of these context types.", multiple: true }),
   }
@@ -40,6 +45,7 @@ export default class ContextReportingListDataAssets extends BaseCommand<typeof C
       userId: this.flags["user-id"],
       topics: this.flags["topics"],
       timeBucket: this.flags["time-bucket"],
+      sensitivityLevels: this.flags["sensitivity-levels"],
       sensitiveInfoTypes: this.flags["sensitive-info-types"],
       excludeContextTypes: this.flags["exclude-context-types"],
     }

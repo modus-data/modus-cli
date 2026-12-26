@@ -2,7 +2,7 @@ import { Args, Flags } from '@oclif/core'
 import { BaseCommand } from '../../../base-command.js'
 
 export default class ScopeContextItemsDelete extends BaseCommand<typeof ScopeContextItemsDelete> {
-  static description = 'Soft-delete an accessible item and its descendants. Requires --confirm and management access to all affected items.'
+  static description = 'Delete an accessible item and its descendants. Requires --confirm and management access to all affected items.'
   static examples = ['<%= config.bin %> scopes context-items delete 42 ITEM_UID --confirm']
   static args = {
     id: Args.string({ description: 'Scope id.', required: true }),
