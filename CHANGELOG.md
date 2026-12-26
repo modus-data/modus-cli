@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.4.2] — 2026-12-26
+
 ### Added
 
 - Patch custom items in bulk, move paths, delete directed relations and prune collections. Preview UID deletion, source deletion or pruning with `--validate-only`. Batch changes return `contextItems` entries with a UID for each affected item.
