@@ -4,6 +4,7 @@
 
 ### Added
 
+- Use `scopes context check-membership SCOPE_ID --item-id ITEM_ID` to check which context items are in a scope's draft or published context.
 - `scopes evaluations cases add` and `update` accept `--expected-context-item-id`, repeatable, for the context items a case should retrieve.
 - Patch custom items in bulk, move paths, delete directed relations and prune collections. Preview UID deletion, source deletion or pruning with `--validate-only`. Batch changes return `contextItems` entries with a UID for each affected item.
 - Filter custom items by context type.
