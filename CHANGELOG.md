@@ -4,6 +4,7 @@
 
 ### Added
 
+- `workflows duplicate WORKFLOW_ID --name NAME` copies a workflow. The copy is unpublished and turned off. It is yours and private unless the body sets `accessConfig`; a service account token's copy has no owner and is shared with the whole organization instead.
 - `scopes context SCOPE_ID MESSAGE --draft` composes the latest draft of a scope instead of the published version. It needs edit access to the scope.
 - Use `scopes context check-membership SCOPE_ID --item-id ITEM_ID` to check which context items are in a scope's draft or published context.
 - `scopes evaluations cases add` and `update` accept `--expected-context-item-id`, repeatable, for the context items a case should retrieve.
