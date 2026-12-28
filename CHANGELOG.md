@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.4.2] — 2026-12-26
+
 ### Added
 
 - `workflows duplicate WORKFLOW_ID --name NAME` copies a workflow. The copy is unpublished and turned off. It is yours and private unless the body sets `accessConfig`; a service account token's copy has no owner and is shared with the whole organization instead.
