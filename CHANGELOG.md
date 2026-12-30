@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Removed
+
+- **Breaking:** `connections load-test-environment`. The test-environment dataset load is no longer available. (CU-86ex5xf3j)
+
 ## [0.4.2] — 2026-12-26
 
 ### Added
