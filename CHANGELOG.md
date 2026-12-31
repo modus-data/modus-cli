@@ -8,6 +8,7 @@
 - `scopes context SCOPE_ID MESSAGE --draft` composes the latest draft of a scope instead of the published version. It needs edit access to the scope.
 - Use `scopes context check-membership SCOPE_ID --item-id ITEM_ID` to check which context items are in a scope's draft or published context.
 - `scopes evaluations cases add` and `update` accept `--expected-context-item-id`, repeatable, for the context items a case should retrieve.
+- `scopes evaluations results list SCOPE_ID` lists the results of every evaluation run of a scope, one per case per run. Filter with `--trigger` and `--from`.
 
 ### Removed
 
