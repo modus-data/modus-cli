@@ -18,6 +18,7 @@ export default class ScopesEvaluationsCasesAdd extends BaseCommand<typeof Scopes
     ...BaseCommand.baseFlags,
     task: Flags.string({ description: 'What the scope should do. An empty string is allowed.' }),
     'expected-output': Flags.string({ description: 'What a correct result looks like. An empty string is allowed.' }),
+    'expected-context-item-id': Flags.string({ description: 'Id of a context item the case should retrieve. Repeat for more items.', multiple: true }),
     'case-id': Flags.string({ description: 'Stable case id. Omit it and one is assigned.' }),
     file: Flags.string({ description: 'Path to a JSON file with the case body.' }),
     body: Flags.string({ description: "Read the case body as JSON from stdin ('-')." }),
@@ -28,6 +29,7 @@ export default class ScopesEvaluationsCasesAdd extends BaseCommand<typeof Scopes
     const body = mergeJsonBody(fileBody, {
       task: this.flags.task,
       expectedOutput: this.flags['expected-output'],
+      expectedContextItemIds: this.flags['expected-context-item-id'],
       id: this.flags['case-id'],
     })
     if (body.id === undefined) body.id = randomUUID()

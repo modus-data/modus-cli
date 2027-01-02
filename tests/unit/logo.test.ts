@@ -1,9 +1,10 @@
+import { stripVTControlCharacters } from 'node:util'
 import { describe, expect, it } from 'vitest'
 import { buildInlineImageEscape, MODUS_LOGO, renderLogoImage, supportsInlineImages } from '../../src/logo.js'
 
 describe('MODUS_LOGO', () => {
   it('renders a multi-line banner with no stray escape artifacts', () => {
-    const plain = MODUS_LOGO.replace(/\x1B\[[0-9;]*m/g, '')
+    const plain = stripVTControlCharacters(MODUS_LOGO)
     const lines = plain.split('\n')
     expect(lines.length).toBeGreaterThan(1)
     for (const line of lines) {
@@ -45,6 +46,6 @@ describe('renderLogoImage', () => {
   })
 
   it('returns the escape sequence for supported terminals', () => {
-    expect(renderLogoImage({ TERM_PROGRAM: 'iTerm.app' })).toMatch(/^\x1b]1337;File=inline=1/)
+    expect(renderLogoImage({ TERM_PROGRAM: 'iTerm.app' })?.startsWith('\x1b]1337;File=inline=1')).toBe(true)
   })
 })

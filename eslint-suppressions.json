@@ -35,11 +35,6 @@
       "count": 4
     }
   },
-  "tests/unit/logo.test.ts": {
-    "no-control-regex": {
-      "count": 2
-    }
-  },
   "tests/unit/scopes-selection-ops-apply.test.ts": {
     "modus/platform-name/slack": {
       "count": 2

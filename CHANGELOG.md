@@ -4,6 +4,20 @@
 
 ### Added
 
+- `workflows duplicate WORKFLOW_ID --name NAME` copies a workflow. The copy is unpublished and turned off. It is yours and private unless the body sets `accessConfig`; a service account token's copy has no owner and is shared with the whole organization instead.
+- `scopes context SCOPE_ID MESSAGE --draft` composes the latest draft of a scope instead of the published version. It needs edit access to the scope.
+- Use `scopes context check-membership SCOPE_ID --item-id ITEM_ID` to check which context items are in a scope's draft or published context.
+- `scopes evaluations cases add` and `update` accept `--expected-context-item-id`, repeatable, for the context items a case should retrieve.
+- `scopes evaluations results list SCOPE_ID` lists the results of every evaluation run of a scope, one per case per run. Filter with `--trigger` and `--from`.
+
+### Removed
+
+- **Breaking:** `connections load-test-environment`. The test-environment dataset load is no longer available. (CU-86ex5xf3j)
+
+## [0.4.2] — 2026-12-26
+
+### Added
+
 - Patch custom items in bulk, move paths, delete directed relations and prune collections. Preview UID deletion, source deletion or pruning with `--validate-only`. Batch changes return `contextItems` entries with a UID for each affected item.
 - Filter custom items by context type.
 - `context suggestions approve --accept-changed-sources` applies a suggestion whose `sourceState` is `changed`, meaning text it quotes, or a value it would replace, is no longer in its items. It never overwrites a value that was rewritten; that request still fails.
